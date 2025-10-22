@@ -1,0 +1,32 @@
+[2025-10-16T08:53:24.480+0000] {processor.py:161} INFO - Started process (PID=186) to work on /opt/airflow/dags/export_items_dag.py
+[2025-10-16T08:53:24.482+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/export_items_dag.py for tasks to queue
+[2025-10-16T08:53:24.485+0000] {logging_mixin.py:188} INFO - [2025-10-16T08:53:24.484+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/export_items_dag.py
+[2025-10-16T08:53:25.292+0000] {processor.py:840} INFO - DAG(s) 'items_fusion_dedup_pipeline' retrieved from /opt/airflow/dags/export_items_dag.py
+[2025-10-16T08:53:25.477+0000] {logging_mixin.py:188} INFO - [2025-10-16T08:53:25.477+0000] {override.py:1858} INFO - Created Permission View: can delete on DAG:items_fusion_dedup_pipeline
+[2025-10-16T08:53:25.481+0000] {logging_mixin.py:188} INFO - [2025-10-16T08:53:25.480+0000] {override.py:1858} INFO - Created Permission View: can read on DAG:items_fusion_dedup_pipeline
+[2025-10-16T08:53:25.483+0000] {logging_mixin.py:188} INFO - [2025-10-16T08:53:25.482+0000] {override.py:1858} INFO - Created Permission View: can edit on DAG:items_fusion_dedup_pipeline
+[2025-10-16T08:53:25.483+0000] {logging_mixin.py:188} INFO - [2025-10-16T08:53:25.483+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2025-10-16T08:53:25.487+0000] {logging_mixin.py:188} INFO - [2025-10-16T08:53:25.487+0000] {dag.py:3111} INFO - Creating ORM DAG for items_fusion_dedup_pipeline
+[2025-10-16T08:53:25.487+0000] {logging_mixin.py:188} INFO - [2025-10-16T08:53:25.487+0000] {dag.py:3947} INFO - Setting next_dagrun for items_fusion_dedup_pipeline to None, run_after=None
+[2025-10-16T08:53:25.494+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/export_items_dag.py took 1.024 seconds
+[2025-10-16T08:53:55.683+0000] {processor.py:161} INFO - Started process (PID=202) to work on /opt/airflow/dags/export_items_dag.py
+[2025-10-16T08:53:55.686+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/export_items_dag.py for tasks to queue
+[2025-10-16T08:53:55.689+0000] {logging_mixin.py:188} INFO - [2025-10-16T08:53:55.689+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/export_items_dag.py
+[2025-10-16T08:53:56.051+0000] {processor.py:840} INFO - DAG(s) 'items_fusion_dedup_pipeline' retrieved from /opt/airflow/dags/export_items_dag.py
+[2025-10-16T08:53:56.066+0000] {logging_mixin.py:188} INFO - [2025-10-16T08:53:56.066+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2025-10-16T08:53:56.073+0000] {logging_mixin.py:188} INFO - [2025-10-16T08:53:56.073+0000] {dag.py:3947} INFO - Setting next_dagrun for items_fusion_dedup_pipeline to None, run_after=None
+[2025-10-16T08:53:56.082+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/export_items_dag.py took 0.411 seconds
+[2025-10-16T08:54:26.978+0000] {processor.py:161} INFO - Started process (PID=218) to work on /opt/airflow/dags/export_items_dag.py
+[2025-10-16T08:54:26.980+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/export_items_dag.py for tasks to queue
+[2025-10-16T08:54:26.984+0000] {logging_mixin.py:188} INFO - [2025-10-16T08:54:26.983+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/export_items_dag.py
+[2025-10-16T08:54:27.364+0000] {processor.py:840} INFO - DAG(s) 'items_fusion_dedup_pipeline' retrieved from /opt/airflow/dags/export_items_dag.py
+[2025-10-16T08:54:27.377+0000] {logging_mixin.py:188} INFO - [2025-10-16T08:54:27.377+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2025-10-16T08:54:27.382+0000] {logging_mixin.py:188} INFO - [2025-10-16T08:54:27.382+0000] {dag.py:3947} INFO - Setting next_dagrun for items_fusion_dedup_pipeline to None, run_after=None
+[2025-10-16T08:54:27.396+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/export_items_dag.py took 0.431 seconds
+[2025-10-16T08:54:58.261+0000] {processor.py:161} INFO - Started process (PID=234) to work on /opt/airflow/dags/export_items_dag.py
+[2025-10-16T08:54:58.263+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/export_items_dag.py for tasks to queue
+[2025-10-16T08:54:58.267+0000] {logging_mixin.py:188} INFO - [2025-10-16T08:54:58.266+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/export_items_dag.py
+[2025-10-16T08:54:58.634+0000] {processor.py:840} INFO - DAG(s) 'items_fusion_dedup_pipeline' retrieved from /opt/airflow/dags/export_items_dag.py
+[2025-10-16T08:54:58.647+0000] {logging_mixin.py:188} INFO - [2025-10-16T08:54:58.647+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2025-10-16T08:54:58.653+0000] {logging_mixin.py:188} INFO - [2025-10-16T08:54:58.653+0000] {dag.py:3947} INFO - Setting next_dagrun for items_fusion_dedup_pipeline to None, run_after=None
+[2025-10-16T08:54:58.660+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/export_items_dag.py took 0.412 seconds

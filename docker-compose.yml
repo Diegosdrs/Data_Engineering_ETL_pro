@@ -1,0 +1,266 @@
+version: '3.8'
+
+services:
+  # ============================================
+  # PostgreSQL - Base de données principale
+  # ============================================
+  postgres:
+    image: postgres:15
+    container_name: postgres_db
+    environment:
+      POSTGRES_USER: dsindres
+      POSTGRES_PASSWORD: mysecretpassword
+      POSTGRES_DB: mydb
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - data_network
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dsindres -d mydb"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ============================================
+  # PostgreSQL Airflow - Base Airflow séparée
+  # ============================================
+  postgres_airflow:
+    image: postgres:15
+    container_name: airflow_postgres
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: airflow
+      POSTGRES_DB: airflow
+    volumes:
+      - airflow_db_data:/var/lib/postgresql/data
+    networks:
+      - data_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U airflow"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ============================================
+  # Airflow Init - Initialisation de la DB
+  # ============================================
+  airflow-init:
+    image: apache/airflow:2.9.3
+    container_name: airflow_init
+    depends_on:
+      postgres_airflow:
+        condition: service_healthy
+    environment:
+      - AIRFLOW__CORE__EXECUTOR=LocalExecutor
+      - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=postgresql+psycopg2://airflow:airflow@postgres_airflow:5432/airflow
+      - AIRFLOW__CORE__LOAD_EXAMPLES=False
+      - _AIRFLOW_DB_MIGRATE=true
+      - _AIRFLOW_WWW_USER_CREATE=true
+      - _AIRFLOW_WWW_USER_USERNAME=admin
+      - _AIRFLOW_WWW_USER_PASSWORD=admin
+    networks:
+      - data_network
+    command: >
+      bash -c "
+        airflow db migrate &&
+        airflow users create \
+          --username admin \
+          --firstname Admin \
+          --lastname User \
+          --role Admin \
+          --email admin@example.com \
+          --password admin || true
+      "
+
+  # ============================================
+  # Airflow Webserver
+  # ============================================
+  airflow-webserver:
+    build: .
+    container_name: airflow_webserver
+    user: "0:0"
+    depends_on:
+      airflow-init:
+        condition: service_completed_successfully
+      postgres:
+        condition: service_healthy
+      spark-master:
+        condition: service_started
+    environment:
+      - AIRFLOW__CORE__EXECUTOR=LocalExecutor
+      - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=postgresql+psycopg2://airflow:airflow@postgres_airflow:5432/airflow
+      - AIRFLOW__CORE__LOAD_EXAMPLES=False
+      - AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION=False
+      - AIRFLOW__WEBSERVER__SECRET_KEY=your_secret_key_here
+      - POSTGRES_USER=dsindres
+      - POSTGRES_PASSWORD=mysecretpassword
+      - POSTGRES_DB=mydb
+      - POSTGRES_HOST=postgres
+      - POSTGRES_PORT=5432
+      - SPARK_MASTER=spark://spark-master:7077
+      - CSV_FOLDER=/csv_data
+      - ITEM_FOLDER=/item_data
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./logs:/opt/airflow/logs
+      - ./plugins:/opt/airflow/plugins
+      - ./spark_jobs:/opt/airflow/spark_jobs
+      - ./srcs:/opt/airflow/srcs
+      - ./subject/customer:/csv_data
+      - ./subject/item:/item_data
+      - /var/run/docker.sock:/var/run/docker.sock
+    ports:
+      - "8080:8080"
+    networks:
+      - data_network
+    command: >
+      bash -c "
+      chown -R 50000:50000 /opt/airflow/logs &&
+      chmod -R 755 /opt/airflow/logs &&
+      chmod 666 /var/run/docker.sock &&
+      su -s /bin/bash -c 'airflow webserver' airflow
+      "
+    restart: always
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  # ============================================
+  # Airflow Scheduler
+  # ============================================
+  airflow-scheduler:
+    build: .
+    container_name: airflow_scheduler
+    user: "0:0"
+    depends_on:
+      airflow-init:
+        condition: service_completed_successfully
+      postgres:
+        condition: service_healthy
+    environment:
+      - AIRFLOW__CORE__EXECUTOR=LocalExecutor
+      - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=postgresql+psycopg2://airflow:airflow@postgres_airflow:5432/airflow
+      - AIRFLOW__CORE__LOAD_EXAMPLES=False
+      - AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION=False
+      - POSTGRES_USER=dsindres
+      - POSTGRES_PASSWORD=mysecretpassword
+      - POSTGRES_DB=mydb
+      - POSTGRES_HOST=postgres
+      - POSTGRES_PORT=5432
+      - SPARK_MASTER=spark://spark-master:7077
+      - CSV_FOLDER=/csv_data
+      - ITEM_FOLDER=/item_data
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./logs:/opt/airflow/logs
+      - ./plugins:/opt/airflow/plugins
+      - ./spark_jobs:/opt/airflow/spark_jobs
+      - ./srcs:/opt/airflow/srcs
+      - ./subject/customer:/csv_data
+      - ./subject/item:/item_data
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - data_network
+    command: >
+      bash -c "
+      chown -R 50000:50000 /opt/airflow/logs &&
+      chmod -R 755 /opt/airflow/logs &&
+      chmod 666 /var/run/docker.sock &&
+      su -s /bin/bash -c 'airflow scheduler' airflow
+      "
+    restart: always
+
+  # ============================================
+  # Spark Master
+  # ============================================
+  spark-master:
+    image: apache/spark:3.5.3-scala2.12-java17-python3-ubuntu
+    container_name: spark_master
+    environment:
+      - SPARK_MODE=master
+      - SPARK_MASTER_HOST=spark-master
+      - SPARK_MASTER_PORT=7077
+      - SPARK_MASTER_WEBUI_PORT=8080
+    ports:
+      - "8081:8080"
+      - "7077:7077"
+    volumes:
+      - ./spark_jobs:/opt/spark-apps
+      - ./subject/customer:/csv_data
+      - ./subject/item:/item_data
+      - ./subject/output:/output
+      - ./spark_jobs/postgresql-42.7.3.jar:/opt/spark/jars/postgresql-42.7.3.jar
+    networks:
+      - data_network
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.master.Master
+    restart: always
+
+  # ============================================
+  # Spark Worker 1
+  # ============================================
+  spark-worker-1:
+    image: apache/spark:3.5.3-scala2.12-java17-python3-ubuntu
+    container_name: spark_worker_1
+    depends_on:
+      - spark-master
+    environment:
+      - SPARK_MODE=worker
+      - SPARK_MASTER_URL=spark://spark-master:7077
+      - SPARK_WORKER_CORES=2
+      - SPARK_WORKER_MEMORY=4g
+    volumes:
+      - ./spark_jobs:/opt/spark-apps
+      - ./subject/customer:/csv_data
+      - ./subject/item:/item_data
+      - ./subject/output:/output
+      - ./spark_jobs/postgresql-42.7.3.jar:/opt/spark/jars/postgresql-42.7.3.jar
+    networks:
+      - data_network
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077
+    restart: always
+
+  # ============================================
+  # Spark Worker 2
+  # ============================================
+  spark-worker-2:
+    image: apache/spark:3.5.3-scala2.12-java17-python3-ubuntu
+    container_name: spark_worker_2
+    depends_on:
+      - spark-master
+    environment:
+      - SPARK_MODE=worker
+      - SPARK_MASTER_URL=spark://spark-master:7077
+      - SPARK_WORKER_CORES=2
+      - SPARK_WORKER_MEMORY=4g
+    volumes:
+      - ./spark_jobs:/opt/spark-apps
+      - ./subject/customer:/csv_data
+      - ./subject/item:/item_data
+      - ./subject/output:/output
+      - ./spark_jobs/postgresql-42.7.3.jar:/opt/spark/jars/postgresql-42.7.3.jar
+    networks:
+      - data_network
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077
+    restart: always
+
+# ============================================
+# Volumes persistants
+# ============================================
+volumes:
+  postgres_data:
+    name: postgres_data
+  airflow_db_data:
+    name: airflow_db_data
+
+# ============================================
+# Réseau partagé
+# ============================================
+networks:
+  data_network:
+    name: data_network
+    driver: bridge

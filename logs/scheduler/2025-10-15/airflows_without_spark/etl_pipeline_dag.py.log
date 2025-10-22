@@ -1,0 +1,30 @@
+[2025-10-15T11:41:10.942+0000] {processor.py:161} INFO - Started process (PID=2881) to work on /opt/airflow/dags/airflows_without_spark/etl_pipeline_dag.py
+[2025-10-15T11:41:10.942+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/airflows_without_spark/etl_pipeline_dag.py for tasks to queue
+[2025-10-15T11:41:10.943+0000] {logging_mixin.py:188} INFO - [2025-10-15T11:41:10.943+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/airflows_without_spark/etl_pipeline_dag.py
+[2025-10-15T11:41:11.188+0000] {processor.py:840} INFO - DAG(s) 'etl_customer_pipeline' retrieved from /opt/airflow/dags/airflows_without_spark/etl_pipeline_dag.py
+[2025-10-15T11:41:11.234+0000] {logging_mixin.py:188} INFO - [2025-10-15T11:41:11.233+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2025-10-15T11:41:11.238+0000] {logging_mixin.py:188} INFO - [2025-10-15T11:41:11.238+0000] {dag.py:3947} INFO - Setting next_dagrun for etl_customer_pipeline to None, run_after=None
+[2025-10-15T11:41:11.248+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/airflows_without_spark/etl_pipeline_dag.py took 0.309 seconds
+[2025-10-15T11:41:41.500+0000] {processor.py:161} INFO - Started process (PID=2903) to work on /opt/airflow/dags/airflows_without_spark/etl_pipeline_dag.py
+[2025-10-15T11:41:41.501+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/airflows_without_spark/etl_pipeline_dag.py for tasks to queue
+[2025-10-15T11:41:41.501+0000] {logging_mixin.py:188} INFO - [2025-10-15T11:41:41.501+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/airflows_without_spark/etl_pipeline_dag.py
+[2025-10-15T11:41:41.749+0000] {processor.py:840} INFO - DAG(s) 'etl_customer_pipeline' retrieved from /opt/airflow/dags/airflows_without_spark/etl_pipeline_dag.py
+[2025-10-15T11:41:41.794+0000] {logging_mixin.py:188} INFO - [2025-10-15T11:41:41.794+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2025-10-15T11:41:41.799+0000] {logging_mixin.py:188} INFO - [2025-10-15T11:41:41.799+0000] {dag.py:3111} INFO - Creating ORM DAG for etl_customer_pipeline
+[2025-10-15T11:41:41.799+0000] {logging_mixin.py:188} INFO - [2025-10-15T11:41:41.799+0000] {dag.py:3947} INFO - Setting next_dagrun for etl_customer_pipeline to None, run_after=None
+[2025-10-15T11:41:41.807+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/airflows_without_spark/etl_pipeline_dag.py took 0.313 seconds
+[2025-10-15T11:46:11.263+0000] {processor.py:161} INFO - Started process (PID=2962) to work on /opt/airflow/dags/airflows_without_spark/etl_pipeline_dag.py
+[2025-10-15T11:46:11.264+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/airflows_without_spark/etl_pipeline_dag.py for tasks to queue
+[2025-10-15T11:46:11.264+0000] {logging_mixin.py:188} INFO - [2025-10-15T11:46:11.264+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/airflows_without_spark/etl_pipeline_dag.py
+[2025-10-15T11:46:11.540+0000] {processor.py:840} INFO - DAG(s) 'etl_customer_pipeline' retrieved from /opt/airflow/dags/airflows_without_spark/etl_pipeline_dag.py
+[2025-10-15T11:46:11.586+0000] {logging_mixin.py:188} INFO - [2025-10-15T11:46:11.586+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2025-10-15T11:46:11.590+0000] {logging_mixin.py:188} INFO - [2025-10-15T11:46:11.590+0000] {dag.py:3111} INFO - Creating ORM DAG for etl_customer_pipeline
+[2025-10-15T11:46:11.591+0000] {logging_mixin.py:188} INFO - [2025-10-15T11:46:11.591+0000] {dag.py:3947} INFO - Setting next_dagrun for etl_customer_pipeline to None, run_after=None
+[2025-10-15T11:46:11.599+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/airflows_without_spark/etl_pipeline_dag.py took 0.340 seconds
+[2025-10-15T12:40:47.257+0000] {processor.py:161} INFO - Started process (PID=496) to work on /opt/airflow/dags/airflows_without_spark/etl_pipeline_dag.py
+[2025-10-15T12:40:47.260+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/airflows_without_spark/etl_pipeline_dag.py for tasks to queue
+[2025-10-15T12:40:47.261+0000] {logging_mixin.py:188} INFO - [2025-10-15T12:40:47.261+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/airflows_without_spark/etl_pipeline_dag.py
+[2025-10-15T12:40:47.430+0000] {processor.py:840} INFO - DAG(s) 'etl_customer_pipeline' retrieved from /opt/airflow/dags/airflows_without_spark/etl_pipeline_dag.py
+[2025-10-15T12:40:47.543+0000] {logging_mixin.py:188} INFO - [2025-10-15T12:40:47.542+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2025-10-15T12:40:47.547+0000] {logging_mixin.py:188} INFO - [2025-10-15T12:40:47.547+0000] {dag.py:3947} INFO - Setting next_dagrun for etl_customer_pipeline to None, run_after=None
+[2025-10-15T12:40:47.555+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/airflows_without_spark/etl_pipeline_dag.py took 0.306 seconds

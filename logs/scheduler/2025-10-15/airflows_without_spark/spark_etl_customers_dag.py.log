@@ -1,0 +1,70 @@
+[2025-10-15T11:36:09.776+0000] {processor.py:161} INFO - Started process (PID=2780) to work on /opt/airflow/dags/airflows_without_spark/spark_etl_customers_dag.py
+[2025-10-15T11:36:09.776+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/airflows_without_spark/spark_etl_customers_dag.py for tasks to queue
+[2025-10-15T11:36:09.777+0000] {logging_mixin.py:188} INFO - [2025-10-15T11:36:09.777+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/airflows_without_spark/spark_etl_customers_dag.py
+[2025-10-15T11:36:09.779+0000] {logging_mixin.py:188} INFO - [2025-10-15T11:36:09.778+0000] {dagbag.py:355} ERROR - Failed to import: /opt/airflow/dags/airflows_without_spark/spark_etl_customers_dag.py
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/dagbag.py", line 351, in parse
+    loader.exec_module(new_module)
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/opt/airflow/dags/airflows_without_spark/spark_etl_customers_dag.py", line 2, in <module>
+    from airflow.providers.apache.spark.operators.spark_submit import SparkSubmitOperator
+ModuleNotFoundError: No module named 'airflow.providers.apache'
+[2025-10-15T11:36:09.779+0000] {processor.py:842} WARNING - No viable dags retrieved from /opt/airflow/dags/airflows_without_spark/spark_etl_customers_dag.py
+[2025-10-15T11:36:09.791+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/airflows_without_spark/spark_etl_customers_dag.py took 0.019 seconds
+[2025-10-15T11:36:39.969+0000] {processor.py:161} INFO - Started process (PID=2797) to work on /opt/airflow/dags/airflows_without_spark/spark_etl_customers_dag.py
+[2025-10-15T11:36:39.969+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/airflows_without_spark/spark_etl_customers_dag.py for tasks to queue
+[2025-10-15T11:36:39.971+0000] {logging_mixin.py:188} INFO - [2025-10-15T11:36:39.971+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/airflows_without_spark/spark_etl_customers_dag.py
+[2025-10-15T11:36:39.973+0000] {logging_mixin.py:188} INFO - [2025-10-15T11:36:39.973+0000] {dagbag.py:355} ERROR - Failed to import: /opt/airflow/dags/airflows_without_spark/spark_etl_customers_dag.py
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/dagbag.py", line 351, in parse
+    loader.exec_module(new_module)
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/opt/airflow/dags/airflows_without_spark/spark_etl_customers_dag.py", line 2, in <module>
+    from airflow.providers.apache.spark.operators.spark_submit import SparkSubmitOperator
+ModuleNotFoundError: No module named 'airflow.providers.apache'
+[2025-10-15T11:36:39.974+0000] {processor.py:842} WARNING - No viable dags retrieved from /opt/airflow/dags/airflows_without_spark/spark_etl_customers_dag.py
+[2025-10-15T11:36:39.985+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/airflows_without_spark/spark_etl_customers_dag.py took 0.023 seconds
+[2025-10-15T11:37:10.187+0000] {processor.py:161} INFO - Started process (PID=2814) to work on /opt/airflow/dags/airflows_without_spark/spark_etl_customers_dag.py
+[2025-10-15T11:37:10.189+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/airflows_without_spark/spark_etl_customers_dag.py for tasks to queue
+[2025-10-15T11:37:10.191+0000] {logging_mixin.py:188} INFO - [2025-10-15T11:37:10.191+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/airflows_without_spark/spark_etl_customers_dag.py
+[2025-10-15T11:37:10.195+0000] {logging_mixin.py:188} INFO - [2025-10-15T11:37:10.194+0000] {dagbag.py:355} ERROR - Failed to import: /opt/airflow/dags/airflows_without_spark/spark_etl_customers_dag.py
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/dagbag.py", line 351, in parse
+    loader.exec_module(new_module)
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/opt/airflow/dags/airflows_without_spark/spark_etl_customers_dag.py", line 2, in <module>
+    from airflow.providers.apache.spark.operators.spark_submit import SparkSubmitOperator
+ModuleNotFoundError: No module named 'airflow.providers.apache'
+[2025-10-15T11:37:10.196+0000] {processor.py:842} WARNING - No viable dags retrieved from /opt/airflow/dags/airflows_without_spark/spark_etl_customers_dag.py
+[2025-10-15T11:37:10.210+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/airflows_without_spark/spark_etl_customers_dag.py took 0.034 seconds
+[2025-10-15T11:37:40.640+0000] {processor.py:161} INFO - Started process (PID=2831) to work on /opt/airflow/dags/airflows_without_spark/spark_etl_customers_dag.py
+[2025-10-15T11:37:40.641+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/airflows_without_spark/spark_etl_customers_dag.py for tasks to queue
+[2025-10-15T11:37:40.643+0000] {logging_mixin.py:188} INFO - [2025-10-15T11:37:40.643+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/airflows_without_spark/spark_etl_customers_dag.py
+[2025-10-15T11:37:40.646+0000] {logging_mixin.py:188} INFO - [2025-10-15T11:37:40.645+0000] {dagbag.py:355} ERROR - Failed to import: /opt/airflow/dags/airflows_without_spark/spark_etl_customers_dag.py
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/dagbag.py", line 351, in parse
+    loader.exec_module(new_module)
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/opt/airflow/dags/airflows_without_spark/spark_etl_customers_dag.py", line 2, in <module>
+    from airflow.providers.apache.spark.operators.spark_submit import SparkSubmitOperator
+ModuleNotFoundError: No module named 'airflow.providers.apache'
+[2025-10-15T11:37:40.646+0000] {processor.py:842} WARNING - No viable dags retrieved from /opt/airflow/dags/airflows_without_spark/spark_etl_customers_dag.py
+[2025-10-15T11:37:40.657+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/airflows_without_spark/spark_etl_customers_dag.py took 0.025 seconds
+[2025-10-15T11:38:11.143+0000] {processor.py:161} INFO - Started process (PID=2848) to work on /opt/airflow/dags/airflows_without_spark/spark_etl_customers_dag.py
+[2025-10-15T11:38:11.145+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/airflows_without_spark/spark_etl_customers_dag.py for tasks to queue
+[2025-10-15T11:38:11.147+0000] {logging_mixin.py:188} INFO - [2025-10-15T11:38:11.147+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/airflows_without_spark/spark_etl_customers_dag.py
+[2025-10-15T11:38:11.152+0000] {logging_mixin.py:188} INFO - [2025-10-15T11:38:11.151+0000] {dagbag.py:355} ERROR - Failed to import: /opt/airflow/dags/airflows_without_spark/spark_etl_customers_dag.py
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/dagbag.py", line 351, in parse
+    loader.exec_module(new_module)
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/opt/airflow/dags/airflows_without_spark/spark_etl_customers_dag.py", line 2, in <module>
+    from airflow.providers.apache.spark.operators.spark_submit import SparkSubmitOperator
+ModuleNotFoundError: No module named 'airflow.providers.apache'
+[2025-10-15T11:38:11.152+0000] {processor.py:842} WARNING - No viable dags retrieved from /opt/airflow/dags/airflows_without_spark/spark_etl_customers_dag.py
+[2025-10-15T11:38:11.166+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/airflows_without_spark/spark_etl_customers_dag.py took 0.034 seconds

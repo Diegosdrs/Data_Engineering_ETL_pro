@@ -1,0 +1,37 @@
+[2025-10-16T09:52:31.020+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-10-16T09:52:31.037+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: spark_etl_customers.clean_csv_data manual__2025-10-16T09:26:00.550894+00:00 [queued]>
+[2025-10-16T09:52:31.041+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: spark_etl_customers.clean_csv_data manual__2025-10-16T09:26:00.550894+00:00 [queued]>
+[2025-10-16T09:52:31.041+0000] {taskinstance.py:2306} INFO - Starting attempt 2 of 2
+[2025-10-16T09:52:31.046+0000] {taskinstance.py:2330} INFO - Executing <Task(BashOperator): clean_csv_data> on 2025-10-16 09:26:00.550894+00:00
+[2025-10-16T09:52:31.049+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'spark_etl_customers', 'clean_csv_data', 'manual__2025-10-16T09:26:00.550894+00:00', '--job-id', '5', '--raw', '--subdir', 'DAGS_FOLDER/spark_etl_customers_dag.py', '--cfg-path', '/tmp/tmplpwv0h43']
+[2025-10-16T09:52:31.050+0000] {standard_task_runner.py:91} INFO - Job 5: Subtask clean_csv_data
+[2025-10-16T09:52:31.050+0000] {logging_mixin.py:188} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:62 DeprecationWarning: This process (pid=186) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2025-10-16T09:52:31.051+0000] {standard_task_runner.py:64} INFO - Started process 187 to run task
+[2025-10-16T09:52:31.073+0000] {task_command.py:426} INFO - Running <TaskInstance: spark_etl_customers.clean_csv_data manual__2025-10-16T09:26:00.550894+00:00 [running]> on host 5c92eb421dc2
+[2025-10-16T09:52:31.116+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='dsindres' AIRFLOW_CTX_DAG_ID='spark_etl_customers' AIRFLOW_CTX_TASK_ID='clean_csv_data' AIRFLOW_CTX_EXECUTION_DATE='2025-10-16T09:26:00.550894+00:00' AIRFLOW_CTX_TRY_NUMBER='2' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-10-16T09:26:00.550894+00:00'
+[2025-10-16T09:52:31.116+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-10-16T09:52:31.130+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2025-10-16T09:52:31.130+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', '\n        docker exec spark_master /opt/spark/bin/spark-submit             --master spark://spark-master:7077             --executor-cores 2             --executor-memory 2g             /opt/spark-apps/spark_clean_export.py\n    ']
+[2025-10-16T09:52:31.134+0000] {subprocess.py:86} INFO - Output:
+[2025-10-16T09:52:31.177+0000] {subprocess.py:93} INFO - Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?
+[2025-10-16T09:52:31.177+0000] {subprocess.py:97} INFO - Command exited with return code 1
+[2025-10-16T09:52:31.178+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-10-16T09:52:31.183+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/bash.py", line 243, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2025-10-16T09:52:31.185+0000] {taskinstance.py:1206} INFO - Marking task as FAILED. dag_id=spark_etl_customers, task_id=clean_csv_data, run_id=manual__2025-10-16T09:26:00.550894+00:00, execution_date=20251016T092600, start_date=20251016T095231, end_date=20251016T095231
+[2025-10-16T09:52:31.192+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 5 for task clean_csv_data (Bash command failed. The command returned a non-zero exit code 1.; 187)
+[2025-10-16T09:52:31.224+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 1
+[2025-10-16T09:52:31.239+0000] {taskinstance.py:3503} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2025-10-16T09:52:31.241+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
